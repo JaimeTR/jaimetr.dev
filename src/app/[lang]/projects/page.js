@@ -6,7 +6,7 @@ export async function generateMetadata({ params }) {
   const english = lang === 'en'
   const title = english ? 'Work' : 'Proyectos'
   const description = english ? 'Selected web development, custom software and AI projects.' : 'Proyectos seleccionados de desarrollo web, software a medida e inteligencia artificial.'
-  return { title: `${title} | Jaime Tarazona Rodriguez`, description, alternates: { canonical: `https://jaimetr.dev/${lang}/${english ? 'projects' : 'proyectos'}` }, openGraph: { title, description, type: 'website' } }
+  return { title: `${title} | Jaime Tarazona Rodriguez`, description, alternates: { canonical: `https://jaimetr.dev/${lang}/${english ? 'projects' : 'proyectos'}`, languages: { es: 'https://jaimetr.dev/es/proyectos', en: 'https://jaimetr.dev/en/projects', 'x-default': 'https://jaimetr.dev/es/proyectos' } }, openGraph: { title, description, type: 'website' } }
 }
 
 export default async function ProjectsPage({ params }) {

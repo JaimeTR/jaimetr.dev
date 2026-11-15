@@ -16,7 +16,8 @@ export async function generateMetadata({ params }) {
   if (!project) return {}
   const title = lang === 'en' ? project.titleEn || project.title : project.title
   const description = lang === 'en' ? project.descriptionEn || project.description : project.description
-  return { title: `${title} | Jaime Tarazona Rodriguez`, description, openGraph: { title, description, type: 'article', images: project.image_url ? [{ url: project.image_url, alt: title }] : [] } }
+  const ruta = l => `https://jaimetr.dev/${l}/${l === 'en' ? 'projects' : 'proyectos'}/${slug}`
+  return { title: `${title} | Jaime Tarazona Rodriguez`, description, alternates: { canonical: ruta(lang), languages: { es: ruta('es'), en: ruta('en'), 'x-default': ruta('es') } }, openGraph: { title, description, type: 'article', images: project.image_url ? [{ url: project.image_url, alt: title }] : [] } }
 }
 
 export default async function ProjectDetail({ params }) {
@@ -35,7 +36,10 @@ export default async function ProjectDetail({ params }) {
   const hrefFor = item => `/${lang}/${english ? 'projects' : 'proyectos'}/${item.slug}`
   const moreInCategory = projects.filter(item => item.slug !== slug && item.category === project.category).slice(0, 3)
 
+  const jsonLd = { '@context': 'https://schema.org', '@type': 'CreativeWork', name: title, description, url: `https://jaimetr.dev/${lang}/${english ? 'projects' : 'proyectos'}/${slug}`, inLanguage: lang, image: project.image_url || undefined, keywords: technologies.join(', ') || undefined, author: { '@id': 'https://jaimetr.dev/#jaime' } }
+
   return <main className="wrap py-12 md:py-20">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     <h1 className="display display-l">{title}</h1>
     <dl className="mt-8 grid gap-x-8 md:grid-cols-2">
       {[[english ? 'Industry' : 'Rubro', category], [english ? 'Category' : 'Categoría', project.category], [english ? 'Client' : 'Cliente', project.client || project.cliente], [english ? 'Technologies' : 'Tecnologías', technologies.join(', ')], [english ? 'Link' : 'Enlace', project.link_url]].filter(([, value]) => value).map(([label, value]) => <div key={label} className="rule-top grid grid-cols-[8rem_1fr] gap-4 py-4"><dt className="text-ink-3">{label}</dt><dd className="text-ink-2">{label === (english ? 'Link' : 'Enlace') ? <a className="link-line break-all text-ink" href={value} target="_blank" rel="noopener noreferrer">{value}</a> : value}</dd></div>)}

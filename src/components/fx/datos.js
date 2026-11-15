@@ -6,7 +6,11 @@ const DIA = 86400000
 /** El perfil separa cargos y empresas con "|": cada parte va por separado. */
 export const partes = (texto) => String(texto || '').split('|').map((p) => p.trim()).filter(Boolean)
 
-const aMs = (iso) => (iso ? new Date(`${iso}T12:00:00Z`).getTime() : null)
+// La API entrega la fecha como ISO completo (2024-03-01T00:00:00.000Z): solo importa el dia. Una fecha invalida da null, nunca NaN.
+const aMs = (iso) => {
+    const t = iso ? new Date(`${String(iso).slice(0, 10)}T12:00:00Z`).getTime() : NaN
+    return Number.isFinite(t) ? t : null
+}
 
 /** Experiencias del ERP -> objetos listos para pintar, en el idioma pedido. `ahora` cierra las que siguen en curso. */
 export function normalizarExperiencia(lista = [], lang, ahora) {

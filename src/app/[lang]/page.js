@@ -11,15 +11,15 @@ import '@/components/inicio/inicio.css'
 
 export async function generateMetadata({ params }) {
     const { lang } = await params
-    const title = 'Jaime Tarazona Rodriguez | Full-Stack Developer'
+    const title = lang === 'es' ? 'Jaime Tarazona | Desarrollador Full-Stack en React y Next.js' : 'Jaime Tarazona | Full-Stack Developer – React & Next.js'
     const description =
         lang === 'es'
-            ? 'Ingeniero de Sistemas y desarrollador Full-Stack especializado en React, Next.js, WordPress e inteligencia artificial.'
-            : 'Systems Engineer and Full-Stack Developer specializing in React, Next.js, WordPress and artificial intelligence.'
+            ? 'Ingeniero de Sistemas y desarrollador Full-Stack: React, Next.js, WordPress e IA aplicada. Mira mi experiencia, proyectos reales y artículos técnicos.'
+            : 'Systems Engineer and Full-Stack Developer: React, Next.js, WordPress and applied AI. See my experience, real projects and technical articles.'
     return {
         title,
         description,
-        alternates: { canonical: `https://jaimetr.dev/${lang}`, languages: { es: 'https://jaimetr.dev/es', en: 'https://jaimetr.dev/en' } },
+        alternates: { canonical: `https://jaimetr.dev/${lang}`, languages: { es: 'https://jaimetr.dev/es', en: 'https://jaimetr.dev/en', 'x-default': 'https://jaimetr.dev/es' } },
         openGraph: { title, description, url: `https://jaimetr.dev/${lang}`, type: 'website', images: [{ url: '/images/og.webp', width: 1200, height: 630, alt: 'Jaime Tarazona portfolio' }] },
         twitter: { card: 'summary_large_image', title, description, images: ['/images/og.webp'] },
     }

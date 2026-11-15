@@ -503,7 +503,6 @@ header.inicio-barra {
 
 .inicio-seccion__cab {
     margin-bottom: clamp(2rem, 5vh, 3.5rem);
-    max-width: 24ch;
 }
 
 /* ---------- Pila de tarjetas de experiencia ---------- */
