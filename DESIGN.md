@@ -31,8 +31,10 @@ Primary button: celeste gradient (`#4cc9fa` to `#00a8e8`) with **dark text** (wh
 - Buttons: 12px radius; `--pri` (gradient), `--vidrio` (glass), `--blanco` (on the band).
 - Chips: pill, glass background, 1px line.
 - Floating windows (`.inicio-ventana`): title bar with three dots, data-driven bars, 3D tilt and pointer parallax on desktop.
-- Experience: sticky card stack (`.inicio-carta`); the covered card scales to .93 and darkens (no transparency).
-- Lists elsewhere (projects, articles): hairline rows, no cards.
+- Projects: window cards (`.pf-tarjeta`: three-dot bar with the domain, cover, industry, title, 2-line description, up to 3 tech chips), category filters as pill chips with counts. Detail page: hero with window-framed cover, glass fact cards, previous/next cards, related cards.
+- Experience: vertical timeline (`.exp-linea`) with a sticky summary (years, roles, companies) on the left; the current role pulses.
+- Footer: closing band + four columns (brand, navigation, contact, social) + base row with back-to-top.
+- Articles: hairline rows, no cards.
 - Global footer: closing band + links.
 
 ## Motion

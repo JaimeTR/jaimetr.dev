@@ -2,7 +2,7 @@
 import { useEffect } from 'react'
 
 // Contenedores que se iluminan donde pasa el mouse (ver "Efecto de mouse" en inicio.css).
-const BRILLANTES = '.inicio-carta, .inicio-ventana, .inicio-proy__marco, .inicio-banda'
+const BRILLANTES = '.exp-carta, .inicio-ventana, .pf-tarjeta, .pf-ventana, .inicio-banda'
 
 /**
  * Fondo de cuadricula suave para todo el sitio y efecto de mouse:

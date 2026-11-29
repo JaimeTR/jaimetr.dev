@@ -56,7 +56,7 @@ const nextConfig = {
                     },
                     {
                         key: 'Content-Security-Policy',
-                        value: `default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://va.vercel-scripts.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://${imageHostname || 'localhost'} https://www.google-analytics.com; media-src 'self' blob:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' data: blob: https://api.groq.com https://generativelanguage.googleapis.com https://api.openai.com https://www.google-analytics.com https://*.vercel-insights.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';`
+                        value: `default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://va.vercel-scripts.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://${imageHostname || 'localhost'} https://www.google-analytics.com; media-src 'self' blob:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' data: blob: https://api.groq.com https://generativelanguage.googleapis.com https://api.openai.com https://www.google-analytics.com https://*.vercel-insights.com; frame-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self';`
                     },
                 ],
             },

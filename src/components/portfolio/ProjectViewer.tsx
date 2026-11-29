@@ -36,16 +36,22 @@ export default function ProjectViewer({ url, lang, onClose }: ProjectViewerProps
     }
   }, [url, onClose])
 
-  return <div className="fixed inset-0 z-[100] flex items-center justify-center bg-bg/90 p-4" onMouseDown={event => { if (event.target === event.currentTarget) onClose() }}>
-    <div ref={dialog} role="dialog" aria-modal="true" aria-label="Project preview" className="flex max-h-[90vh] w-full max-w-6xl flex-col border border-rule bg-bg">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-rule p-4">
-        <p className="max-w-[60ch] truncate text-sm text-ink-2">{url}</p>
-        <div className="flex items-center gap-5"><a className="link-line text-ink" href={url} target="_blank" rel="noopener noreferrer">{english ? 'Open in new tab' : 'Abrir en una pestaña nueva'}</a><button ref={closeButton} type="button" onClick={onClose} className="link-line text-ink">{english ? 'Close' : 'Cerrar'}</button></div>
+  const dominio = (() => { try { return new URL(url).hostname.replace(/^www\./, '') } catch { return url } })()
+
+  return <div className="pf-visor" onMouseDown={event => { if (event.target === event.currentTarget) onClose() }}>
+    <div ref={dialog} role="dialog" aria-modal="true" aria-label={english ? 'Site preview' : 'Vista previa del sitio'} className="pf-visor__ventana">
+      <div className="pf-visor__barra">
+        <span className="pf-visor__puntos" aria-hidden="true"><i /><i /><i /></span>
+        <p className="pf-visor__url">{dominio}</p>
+        <div className="pf-visor__acciones">
+          <a className="inicio-btn inicio-btn--vidrio inicio-btn--chico" href={url} target="_blank" rel="noopener noreferrer">{english ? 'Open in new tab' : 'Abrir en otra pestaña'}</a>
+          <button ref={closeButton} type="button" onClick={onClose} className="inicio-btn inicio-btn--vidrio inicio-btn--chico" aria-label={english ? 'Close preview' : 'Cerrar la vista previa'}>{english ? 'Close' : 'Cerrar'}</button>
+        </div>
       </div>
-      <div className="relative min-h-[55vh] flex-1 bg-bg">
-        {embeddable === null && <p className="p-8 text-ink-2">{english ? 'Checking site preview…' : 'Comprobando la vista previa…'}</p>}
-        {(embeddable === false || failed) && <div className="flex h-full min-h-[55vh] flex-col items-start justify-center gap-4 p-8"><p className="text-ink-2">{english ? 'This site does not allow an embedded preview.' : 'Este sitio no permite una vista previa integrada.'}</p><a className="inline-flex min-h-12 items-center bg-accent px-5 text-accent-ink" href={url} target="_blank" rel="noopener noreferrer">{english ? 'Open the site' : 'Abrir el sitio'}</a></div>}
-        {embeddable && !failed && <iframe src={url} title={english ? 'Project preview' : 'Vista previa del proyecto'} className="absolute inset-0 h-full min-h-[55vh] w-full border-0" onError={() => setFailed(true)} sandbox="allow-same-origin allow-scripts allow-popups allow-forms" />}
+      <div className="pf-visor__cuerpo">
+        {embeddable === null && <p className="pf-visor__aviso">{english ? 'Checking site preview…' : 'Comprobando la vista previa…'}</p>}
+        {(embeddable === false || failed) && <div className="pf-visor__aviso"><p>{english ? 'This site does not allow an embedded preview.' : 'Este sitio no permite una vista previa integrada.'}</p><a className="inicio-btn inicio-btn--pri" href={url} target="_blank" rel="noopener noreferrer">{english ? 'Open the site' : 'Abrir el sitio'}</a></div>}
+        {embeddable && !failed && <iframe src={url} title={english ? 'Project preview' : 'Vista previa del proyecto'} className="pf-visor__iframe" onError={() => setFailed(true)} sandbox="allow-same-origin allow-scripts allow-popups allow-forms" />}
       </div>
     </div>
   </div>

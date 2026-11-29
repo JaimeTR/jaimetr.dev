@@ -6,8 +6,8 @@ import { duracion } from '@/components/fx/datos'
 const FECHA = (ms, lang) => new Intl.DateTimeFormat(lang, { month: 'short', year: 'numeric' }).format(ms)
 
 /**
- * Experiencia como pila de tarjetas "sticky": cada cargo se fija arriba y el siguiente lo cubre mientras el anterior
- * se encoge y se apaga. Cada tarjeta lleva su propia barra de duracion sobre el eje de anos.
+ * Experiencia como linea de tiempo: un eje vertical con un punto por cargo (el cargo en curso late) y una tarjeta
+ * por experiencia con periodo, cargo, empresa, descripcion y su barra de duracion sobre el eje de anos.
  */
 export default function Pila({ items, ahora, lang }) {
     const es = lang === 'es'
@@ -21,75 +21,62 @@ export default function Pila({ items, ahora, lang }) {
 
     useEffect(() => {
         if (reducirMovimiento()) return
-        const mm = gsap.matchMedia()
         const ctx = gsap.context(() => {
-            mm.add('(min-width: 900px)', () => {
-                const cartas = gsap.utils.toArray('.inicio-carta', raiz.current)
-                cartas.forEach((carta, i) => {
-                    const siguiente = cartas[i + 1]
-                    if (!siguiente) return
-                    gsap.to(carta, {
-                        scale: 0.93,
-                        filter: 'brightness(0.55)',
-                        ease: 'none',
-                        scrollTrigger: { trigger: siguiente, start: 'top 88%', end: 'top 120px', scrub: true },
-                    })
-                })
-            })
-            gsap.utils.toArray('.inicio-carta', raiz.current).forEach((carta) => {
+            gsap.from('.exp-linea__progreso', { scaleY: 0, ease: 'none', scrollTrigger: { trigger: raiz.current, start: 'top 70%', end: 'bottom 70%', scrub: true } })
+            gsap.utils.toArray('.exp-carta', raiz.current).forEach((carta) => {
                 gsap.from(carta.querySelectorAll('.inicio-mini__barra'), { scaleX: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: carta, start: 'top 80%', once: true } })
             })
         }, raiz)
-        return () => {
-            mm.revert()
-            ctx.revert()
-        }
+        return () => ctx.revert()
     }, [items])
 
     if (!items.length) return null
 
     return (
-        <div className="inicio-pila" ref={raiz}>
-            {items.map((x, i) => (
-                <article key={x.id} className="inicio-carta" style={{ '--i': i }}>
-                    <div className="inicio-carta__fila">
-                        <div>
-                            {x.periodo && <p className="inicio-carta__periodo">{x.periodo}</p>}
-                            <h3 className="inicio-titulo inicio-carta__cargo">
+        <div className="exp-linea" ref={raiz}>
+            <span className="exp-linea__eje" aria-hidden="true">
+                <span className="exp-linea__progreso" />
+            </span>
+            <ol className="exp-lista">
+                {items.map((x) => (
+                    <li key={x.id} className={`exp-item inicio-rev${x.enCurso ? ' exp-item--actual' : ''}`}>
+                        <span className="exp-item__punto" aria-hidden="true" />
+                        <article className="exp-carta">
+                            <div className="exp-carta__cab">
+                                {(x.periodo || x.inicio) && (
+                                    <p className="exp-carta__periodo">
+                                        {x.periodo || `${FECHA(x.inicio, lang)} – ${x.enCurso ? (es ? 'hoy' : 'present') : FECHA(x.fin, lang)}`}
+                                    </p>
+                                )}
+                                {x.enCurso && <span className="exp-carta__actual">{es ? 'Actual' : 'Current'}</span>}
+                            </div>
+                            <h3 className="inicio-titulo exp-carta__cargo">
                                 {x.cargo.map((c) => (
                                     <span key={c} style={{ display: 'block' }}>
                                         {c}
                                     </span>
                                 ))}
                             </h3>
-                            {x.empresa.length > 0 && (
-                                <p className="inicio-carta__empresa">
-                                    {x.empresa.map((c) => (
-                                        <span key={c} style={{ display: 'block' }}>
-                                            {c}
-                                        </span>
-                                    ))}
-                                </p>
+                            {x.empresa.length > 0 && <p className="exp-carta__empresa">{x.empresa.join(' · ')}</p>}
+                            {x.descripcion && <p className="exp-carta__desc">{x.descripcion}</p>}
+                            {x.inicio && (
+                                <div className="inicio-mini exp-carta__mini">
+                                    <div className="inicio-mini__eje" aria-hidden="true">
+                                        <div className="inicio-mini__barra" style={{ left: `${pct(x.inicio)}%`, width: `${Math.max(2, pct(x.fin) - pct(x.inicio))}%` }} />
+                                    </div>
+                                    <div className="inicio-mini__anos" aria-hidden="true">
+                                        <span>{a0}</span>
+                                        <span>{a1}</span>
+                                    </div>
+                                    <p className="inicio-mini__dur">
+                                        {duracion(x.inicio, x.fin, lang)}
+                                    </p>
+                                </div>
                             )}
-                            {x.descripcion && <p className="inicio-carta__desc">{x.descripcion}</p>}
-                        </div>
-                        {x.inicio && (
-                            <div className="inicio-mini" aria-hidden="true">
-                                <div className="inicio-mini__eje">
-                                    <div className="inicio-mini__barra" style={{ left: `${pct(x.inicio)}%`, width: `${Math.max(2, pct(x.fin) - pct(x.inicio))}%` }} />
-                                </div>
-                                <div className="inicio-mini__anos">
-                                    <span>{a0}</span>
-                                    <span>{a1}</span>
-                                </div>
-                                <p className="inicio-mini__dur">
-                                    {FECHA(x.inicio, lang)} – {x.enCurso ? (es ? 'hoy' : 'present') : FECHA(x.fin, lang)} · {duracion(x.inicio, x.fin, lang)}
-                                </p>
-                            </div>
-                        )}
-                    </div>
-                </article>
-            ))}
+                        </article>
+                    </li>
+                ))}
+            </ol>
         </div>
     )
 }

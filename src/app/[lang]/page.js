@@ -2,10 +2,11 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { FiArrowRight, FiDownload, FiMail } from 'react-icons/fi'
 import { datosPersonalesDelErp, proyectosDelErp } from '@/lib/erp'
-import { agruparHabilidades, conFechas, masNuevoPrimero, normalizarExperiencia, oracion, partes, rutaProyectos, sinFechas } from '@/components/fx/datos'
+import { agruparHabilidades, aniosDesde, conFechas, masNuevoPrimero, normalizarExperiencia, oracion, partes, rutaProyectos, sinFechas } from '@/components/fx/datos'
 import SmoothScroll from '@/components/fx/SmoothScroll'
 import Escena from '@/components/inicio/Escena'
 import Pila from '@/components/inicio/Pila'
+import ProjectCard from '@/components/portfolio/ProjectCard'
 import Revela from '@/components/inicio/Revela'
 import '@/components/inicio/inicio.css'
 
@@ -46,6 +47,14 @@ export default async function Inicio({ params }) {
     const parrafos = (perfil.about_me_paragraphs || []).map((p) => p[lang] || p[es ? 'en' : 'es']).filter(Boolean)
     const foto = perfil.about_image_url
     const base = rutaProyectos(lang)
+    const desde = fechadas.length ? Math.min(...fechadas.map((x) => x.inicio)) : null
+    const anios = desde ? aniosDesde(desde, ahora) : 0
+    const empresas = new Set(todas.flatMap((x) => x.empresa)).size
+    const resumenExp = [
+        [anios, es ? (anios === 1 ? 'año' : 'años') : anios === 1 ? 'year' : 'years'],
+        [todas.length, es ? (todas.length === 1 ? 'cargo' : 'cargos') : todas.length === 1 ? 'role' : 'roles'],
+        [empresas, es ? (empresas === 1 ? 'empresa' : 'empresas') : empresas === 1 ? 'company' : 'companies'],
+    ].filter(([n]) => n > 0)
 
     return (
         <div className="tema-inicio" id="inicio">
@@ -94,12 +103,28 @@ export default async function Inicio({ params }) {
 
                     {pila.length > 0 && (
                         <section id="experience" className="inicio-seccion" aria-labelledby="inicio-exp">
-                            <div className="inicio-wrap">
-                                <div className="inicio-seccion__cab inicio-rev">
+                            <div className="inicio-wrap exp-grid">
+                                <div className="exp-cab inicio-rev">
                                     <h2 id="inicio-exp" className="inicio-titulo inicio-h2">
                                         {es ? 'Experiencia que ' : 'Experience that '}
                                         <em>{es ? 'se nota' : 'shows'}</em>
                                     </h2>
+                                    {resumenExp.length > 0 && (
+                                        <dl className="exp-cifras">
+                                            {resumenExp.map(([n, etiqueta]) => (
+                                                <div key={etiqueta}>
+                                                    <dt>{etiqueta}</dt>
+                                                    <dd>{n}</dd>
+                                                </div>
+                                            ))}
+                                        </dl>
+                                    )}
+                                    {cv && (
+                                        <a href={cv} target="_blank" rel="noopener noreferrer" className="inicio-btn inicio-btn--vidrio inicio-btn--chico exp-cab__cv">
+                                            <FiDownload aria-hidden="true" />
+                                            {cvTxt}
+                                        </a>
+                                    )}
                                 </div>
                                 <Pila items={pila} ahora={ahora} lang={lang} />
                             </div>
@@ -170,15 +195,7 @@ export default async function Inicio({ params }) {
                                 <ul className="inicio-carril inicio-rev" style={{ listStyle: 'none' }}>
                                     {proyectos.map((p) => (
                                         <li key={p.slug} className="inicio-proy">
-                                            <Link href={`${base}/${p.slug}`}>
-                                                <div className="inicio-proy__marco">
-                                                    <div className="inicio-proy__img">
-                                                        <Image src={p.image_url} alt="" fill sizes="(max-width: 768px) 78vw, 340px" />
-                                                    </div>
-                                                </div>
-                                                <h3>{es ? p.title : p.titleEn || p.title}</h3>
-                                                <p>{p.rubro || p.category}</p>
-                                            </Link>
+                                            <ProjectCard project={p} lang={lang} href={`${base}/${p.slug}`} sizes="(max-width: 768px) 78vw, 340px" compacta />
                                         </li>
                                     ))}
                                 </ul>
