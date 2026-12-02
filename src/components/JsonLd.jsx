@@ -44,7 +44,7 @@ export default function JsonLd() {
                 inLanguage: ['es', 'en'],
                 potentialAction: {
                     '@type': 'SearchAction',
-                    target: 'https://jaimetr.dev/es/posts?search={search_term_string}',
+                    target: 'https://jaimetr.dev/es/articulos?search={search_term_string}',
                     'query-input': 'required name=search_term_string',
                 },
             },

@@ -9,7 +9,7 @@ export default function ArticlesFooterLink() {
     const { language } = useLanguage()
     
     return (
-        <Link href="/posts" className="w-full block group mt-6">
+        <Link href={`/${language}/${language === 'es' ? 'articulos' : 'posts'}`} className="w-full block group mt-6">
             <div className="relative flex flex-col sm:flex-row items-center justify-between gap-4 px-6 py-4 rounded-2xl shadow-sm border border-dark-200 dark:border-dark-800
             transition-all duration-300 ease-out
             hover:shadow-md hover:border-primary-500/30 hover:bg-primary-50/30 dark:hover:bg-primary-900/10

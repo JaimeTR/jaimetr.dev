@@ -35,7 +35,7 @@ export const Banner = () => {
     const fetchProfile = async () => {
         const { data, error } = await getProfile()
         if (error) {
-            console.warn('Banner: Error fetching profile from Supabase:', error.message)
+            console.warn('Banner: Error fetching profile from ERP:', error.message)
             return
         }
         if (data) {
@@ -112,7 +112,7 @@ export const Banner = () => {
                         </span>
                     </h1>
                     <span className="font-semibold inline-flex animate-background-shine bg-[linear-gradient(110deg,#64748b,45%,#0f172a,55%,#64748b)] dark:bg-[linear-gradient(110deg,#b6eaff,45%,#065074,55%,#b6eaff)] bg-[length:250%_100%] bg-clip-text text-sm sm:text-base md:text-xl mt-2 text-transparent">
-                        {language === 'es' ? (profile?.hero_title_es || t('profesion1')) : (profile?.hero_title_en || t('profesion1'))}
+                        {language === 'es' ? (profile?.hero_title_es || t('ingeniero')) : (profile?.hero_title_en || t('ingeniero'))}
                     </span>
                     <h2 className="lg:text-2xl mt-6 md:mt-10 text-dark-700 dark:text-dark-200 text-pretty">
                         {language === 'es' ? (profile?.years_experience_es || t('experiencia_anios')) : (profile?.years_experience_en || t('experiencia_anios'))}{' '}

@@ -109,7 +109,7 @@ export const About = () => {
                                 </p>
                                 <p className="mt-4 text-dark-700 dark:text-dark-200 md:w-11/12 text-pretty text-base">
                                     {t('tambienProyecto')}{' '}
-                                    <Link href={'/posts'} className="text-crusta-800 dark:text-crusta-300 font-bold underline">
+                                    <Link href={`/${language}/${t('rutaArticulos')}`} className="text-crusta-800 dark:text-crusta-300 font-bold underline">
                                         {t('articulos_desc')}
                                     </Link>
                                     {t('compartir')}

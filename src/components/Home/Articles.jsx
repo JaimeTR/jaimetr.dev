@@ -4,8 +4,8 @@ import { articulosDelErp } from '@/lib/erp'
 import ArticlesHeader from '@/components/Articles/ArticlesHeader'
 import ArticlesFooterLink from '@/components/Articles/ArticlesFooterLink'
 
-export const Articles = async () => {
-    const allPosts = (await articulosDelErp('es')).map(p=>({...p,title:p.titulo,description:p.resumen,date:p.publicadoEn,cover:p.imagen,tags:p.etiquetas,is_featured:true}))
+export const Articles = async ({ lang = 'es' }) => {
+    const allPosts = (await articulosDelErp(lang)).map(p=>({...p,title:p.titulo,description:p.resumen,date:p.publicadoEn,cover:p.imagen,tags:p.etiquetas,is_featured:true}))
     
     // Filtrar los ocultos
     const posts = allPosts.filter(post => !post.is_hidden)
@@ -45,7 +45,7 @@ export const Articles = async () => {
             <ArticlesHeader />
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 mt-8">
                 {articles.map((item) => (
-                    <ArticleCard key={item.slug} article={item} />
+                    <ArticleCard key={item.slug} article={item} basePath={`/${lang}/${lang === 'es' ? 'articulos' : 'posts'}`} />
                 ))}
             </div>
 

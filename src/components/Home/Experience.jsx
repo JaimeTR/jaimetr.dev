@@ -20,7 +20,7 @@ export const Experience = () => {
 
     const fetchExperiences = async () => {
         const { experiencia = [] } = await (await fetch('/api/personal')).json()
-        setExperiences(experiencia.map((x,i)=>({...x,id:i,position:x.cargo,position_en:x.cargoEn,company:x.empresaNombre,company_en:x.empresaNombreEn,description:x.descripcion,description_en:x.descripcionEn,period:x.periodo,period_en:x.periodoEn,start_date:x.inicio,end_date:x.fin,is_current:x.actual})))
+        setExperiences(experiencia.map((x,i)=>({...x,id:i,role:x.cargo,role_en:x.cargoEn,company:x.empresaNombre,company_en:x.empresaNombreEn,description:x.descripcion,description_en:x.descripcionEn,date_string:x.periodo,date_en_string:x.periodoEn,start_date:x.inicio,end_date:x.fin,is_current:x.actual})))
     }
     
     if (!mounted) return null

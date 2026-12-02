@@ -27,7 +27,7 @@ export const Stack = () => {
 
     const fetchSkills = async () => {
         const { habilidades = [] } = await (await fetch('/api/personal')).json()
-        const data=habilidades.map((x,i)=>({...x,id:i,category:x.categoria,icon_name:x.icono,level:x.nivel}))
+        const data=habilidades.map((x,i)=>({...x,id:i,name:x.nombre,category:x.categoria,icon_name:x.icono,level:x.nivel}))
         setSkills({frontend:data.filter(x=>x.category==='frontend'),backend:data.filter(x=>x.category==='backend'),learning:data.filter(x=>x.category==='learning'),tools:data.filter(x=>x.category==='tools')})
     }
     

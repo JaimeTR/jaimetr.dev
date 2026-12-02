@@ -69,7 +69,8 @@ export async function generateMetadata({ params }) {
     }
 }
 
-export default async function Home() {
+export default async function Home({ params }) {
+    const { lang } = await params
     const sections = await getSections()
 
     return (
@@ -79,7 +80,7 @@ export default async function Home() {
                 .filter(section => !section.is_hidden)
                 .map(section => {
                     const Component = componentMap[section.id]
-                    return Component ? <Component key={section.id} /> : null
+                    return Component ? <Component key={section.id} lang={lang} /> : null
                 })
             }
         </>
