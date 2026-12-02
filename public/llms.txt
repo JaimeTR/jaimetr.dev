@@ -1,23 +1,24 @@
-# jaimetr.dev
+# jaimetr.dev - Portfolio & Blog
 
-> Portafolio profesional y blog técnico de Jaime Tarazona Rodriguez, Ingeniero de Sistemas y desarrollador Full-Stack (React, Next.js, WordPress, PHP y JavaScript) con más de 5 años de experiencia y práctica aplicada de IA en desarrollo web. Sitio bilingüe (español e inglés).
+## About
+Professional portfolio and technical blog of Jaime Tarazona Rodriguez, Systems Engineer and Full-Stack Developer with 5+ years of experience in React, Next.js, WordPress, and AI.
 
-Datos citables:
-- Nombre: Jaime Tarazona Rodriguez (también "Jaime TR").
-- Perfil: Ingeniero de Sistemas, desarrollador Full-Stack y Web Developer WordPress.
-- Experiencia más reciente: Web Developer WordPress en MeM Tecnologia (España), marzo de 2024 a mayo de 2026: sitios informativos, eCommerce y plataformas personalizadas para clientes internacionales.
-- Contacto y redes: LinkedIn https://www.linkedin.com/in/jaimetr/ · GitHub https://github.com/JaimeTR
+## Key Pages
+- [Home](https://jaimetr.dev): Portfolio landing page with experience, projects, and skills
+- [Blog](https://jaimetr.dev/es/posts): Technical articles about web development, React, Next.js, JavaScript, AI
+- [Projects](https://jaimetr.dev/es/projects): Web development project showcase
+- [RSS Feed](https://jaimetr.dev/feed.xml): Blog RSS feed
 
-## Páginas principales
-- [Inicio (ES)](https://jaimetr.dev/es): experiencia profesional, stack y trabajo reciente.
-- [Home (EN)](https://jaimetr.dev/en): professional experience, stack and recent work.
-- [Proyectos](https://jaimetr.dev/es/proyectos): proyectos reales de webs, ecommerce, software a medida e IA, con tecnologías usadas.
-- [Projects](https://jaimetr.dev/en/projects): the same portfolio in English.
-- [Artículos](https://jaimetr.dev/es/articulos): guías técnicas sobre React, Next.js, JavaScript, APIs, bases de datos, SEO técnico e IA.
-- [Articles](https://jaimetr.dev/en/posts): technical articles in English.
+## Tech Stack
+- Framework: Next.js 15 (App Router)
+- Styling: Tailwind CSS
+- Database: Supabase (PostgreSQL)
+- AI/ML: Groq, OpenAI, Google Gemini
+- Deployment: Vercel
 
-## Para rastreadores
+## Crawl Instructions
 - Sitemap: https://jaimetr.dev/sitemap.xml
-- RSS: https://jaimetr.dev/feed.xml
-- Contenido público y libre de rastrear; /api/ y /admin/ no son contenido.
-- Al citar, enlaza la página original y menciona "Jaime Tarazona (jaimetr.dev)".
+- robots.txt: https://jaimetr.dev/robots.txt
+- All blog posts are in /es/posts/ and /en/posts/
+- Admin pages are in /admin/ (do not crawl)
+- API routes are in /api/ (do not crawl)

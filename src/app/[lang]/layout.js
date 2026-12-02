@@ -2,13 +2,8 @@ import { Navbar } from '@/components/Navbar'
 import { DarkModeProvider } from '@/app/providers/DarkModeProvider'
 import { LanguageProvider } from '@/app/providers/LanguageProvider'
 import '@/app/globals.css'
-import '@/components/inicio/inicio.css'
 import '@fontsource-variable/onest'
-import '@fontsource-variable/schibsted-grotesk'
-import '@fontsource/instrument-serif/400-italic.css'
-import { datosPersonalesDelErp } from '@/lib/erp'
 import { Footer } from '@/components/Footer'
-import EfectoRaton from '@/components/fx/EfectoRaton'
 import JsonLd from '@/components/JsonLd'
 import { Analytics } from '@vercel/analytics/react'
 import GoogleAnalytics from '@/components/GoogleAnalytics'
@@ -72,18 +67,14 @@ export async function generateMetadata({ params }) {
             telephone: false,
         },
         icons: {
-            icon: [
-                { url: '/favicon.ico', sizes: '48x48' },
-                { url: '/marca/jaimetr-isologo-web.svg', type: 'image/svg+xml' },
-            ],
-            apple: '/marca/jaimetr-apple-180.png',
+            icon: '/images/jaimetrdev.webp',
+            apple: '/images/jaimetrdev.webp',
         },
     }
 }
 
 export default async function RootLayout({ children, params }) {
     const { lang } = await params;
-    const { perfil } = await datosPersonalesDelErp()
     
     return (
         <html suppressHydrationWarning lang={lang} className="scroll-smooth dark">
@@ -92,15 +83,14 @@ export default async function RootLayout({ children, params }) {
                 <meta name="msvalidate.01" content="6E674BE7C59CEA166AC23BB271E56771" />
                 <link rel="preconnect" href="https://api.groq.com" crossOrigin="anonymous" />
             </head>
-            <body className="bg-bg font-sans text-ink antialiased">
+            <body className="bg-dark-50 dark:bg-dark-950">
                 <JsonLd />
-                <EfectoRaton />
                 <LanguageProvider initialLang={lang}>
                     <DarkModeProvider>
-                        <Navbar perfil={perfil} />
+                        <Navbar />
                         {children}
                         <ChatbotWrapper />
-                        <Footer perfil={perfil} />
+                        <Footer />
                         <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
                         <Analytics />
                     </DarkModeProvider>

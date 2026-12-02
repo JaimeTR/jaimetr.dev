@@ -1,14 +1,8 @@
-# Buscadores y asistentes de IA incluidos: el contenido es publico y se puede citar.
+# https://www.robotstxt.org/robotstxt.html
 User-agent: *
-User-agent: GPTBot
-User-agent: OAI-SearchBot
-User-agent: ChatGPT-User
-User-agent: ClaudeBot
-User-agent: Claude-SearchBot
-User-agent: PerplexityBot
-User-agent: Google-Extended
 Allow: /
 Disallow: /admin/
 Disallow: /api/
 
+# Sitemap
 Sitemap: https://jaimetr.dev/sitemap.xml
