@@ -145,7 +145,7 @@ export default function ProjectGallery({ isEmbedded = false }: ProjectGalleryPro
 
       {/* Header Fijo (Filtros animado en scroll) - Solo si no está incrustado */}
       {!isEmbedded && (
-        <header className={`fixed top-0 left-0 right-0 z-40 flex justify-center transition-all duration-500 pointer-events-none ${isScrolled ? 'pt-4' : 'pt-0'}`}>
+        <header className={`fixed top-20 left-0 right-0 z-40 flex justify-center transition-all duration-500 pointer-events-none ${isScrolled ? 'pt-4' : 'pt-0'}`}>
           <div className={`pointer-events-auto transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
             isScrolled
               ? "bg-white/80 dark:bg-dark-900/80 backdrop-blur-3xl border border-dark-200 dark:border-dark-700/50 shadow-lg dark:shadow-[0_10px_40px_rgba(0,0,0,0.5)] rounded-full px-4 sm:px-8 py-2 max-w-[95vw] md:max-w-fit"

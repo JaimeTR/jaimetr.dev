@@ -15,7 +15,7 @@ export default function WelcomeScreen({ onEnter }: WelcomeScreenProps) {
   
   return (
     <motion.div
-      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-transparent text-foreground"
+      className="fixed inset-0 z-40 flex flex-col items-center justify-center bg-transparent text-foreground"
       initial={{ opacity: 1 }}
       exit={{
         opacity: 0,

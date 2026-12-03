@@ -16,7 +16,7 @@ export default function ClientProjectPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-dark-50 dark:bg-dark-950 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(0,153,255,0.25),rgba(255,255,255,0))] text-dark-900 dark:text-white font-sans overflow-hidden selection:bg-primary-500 selection:text-white relative z-50">
+    <div className="min-h-screen bg-dark-50 dark:bg-dark-950 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(0,153,255,0.25),rgba(255,255,255,0))] text-dark-900 dark:text-white font-sans overflow-hidden selection:bg-primary-500 selection:text-white relative">
       <ParticlesBackground />
       <AnimatePresence mode="wait">
         {showWelcome ? (

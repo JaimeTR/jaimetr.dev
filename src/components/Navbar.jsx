@@ -121,7 +121,7 @@ export const Navbar = () => {
                     {profile?.header_logo_url ? (
                         <img src={profile.header_logo_url} alt="Logo" className="h-10 w-auto object-contain" />
                     ) : (
-                        'Portafolio'
+                        <img src="/marca/jaimetr-isologo-web.svg" alt="JAIMETR" className="h-10 w-auto" />
                     )}
                 </Link>
                 <div className="md:order-2">
