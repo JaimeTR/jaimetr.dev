@@ -1,5 +1,16 @@
 // Proyectos del portafolio: salen del ERP DEVMARK (sitio "jaimetr-dev"). La firma nunca llega al navegador.
 // Si el ERP no responde, las paginas usan estructuras vacias seguras.
+import { existsSync } from 'fs'
+import { join } from 'path'
+
+// Banco de portadas por tema ya curado en public/images/posts/{slug}.webp (del archivo historico de posts).
+// Se prefiere sobre la imagen del ERP porque ya esta elegida segun el tema de cada articulo.
+const POSTS_IMG_DIR = join(process.cwd(), 'public', 'images', 'posts')
+function portadaDelPost(slug, imagenErp) {
+  if (slug && existsSync(join(POSTS_IMG_DIR, `${slug}.webp`))) return `/images/posts/${slug}.webp`
+  return imagenErp || '/images/bloggin.png'
+}
+
 const ETIQUETA = {
   webs: 'Webs',
   ecommerce: 'Ecommerce',
@@ -22,8 +33,14 @@ export async function erpGet(path) {
   } catch { return null }
 }
 export async function datosPersonalesDelErp() { return (await erpGet('personal')) || { perfil: {}, experiencia: [], habilidades: [] } }
-export async function articulosDelErp(lang = 'es') { return (await erpGet(`articulos?idioma=${lang}`))?.articulos || [] }
-export async function articuloDelErp(slug) { return erpGet(`articulos/${encodeURIComponent(slug)}`) }
+export async function articulosDelErp(lang = 'es') {
+  const articulos = (await erpGet(`articulos?idioma=${lang}`))?.articulos || []
+  return articulos.map(a => ({ ...a, imagen: portadaDelPost(a.slug, a.imagen) }))
+}
+export async function articuloDelErp(slug) {
+  const post = await erpGet(`articulos/${encodeURIComponent(slug)}`)
+  return post ? { ...post, imagen: portadaDelPost(post.slug, post.imagen) } : post
+}
 export async function proyectosDelErp() {
   const data = await erpGet('portafolio')
   if (!data) return null
