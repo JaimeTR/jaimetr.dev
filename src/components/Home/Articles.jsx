@@ -1,5 +1,6 @@
 import { ArticleCard } from '../ArticleCard'
 import { Container } from '../Container'
+import { Reveal } from '../Reveal'
 import { articulosDelErp } from '@/lib/erp'
 import ArticlesHeader from '@/components/Articles/ArticlesHeader'
 import ArticlesFooterLink from '@/components/Articles/ArticlesFooterLink'
@@ -44,8 +45,10 @@ export const Articles = async ({ lang = 'es' }) => {
         <Container id="articles" className="lg:max-w-[1200px]">
             <ArticlesHeader />
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 mt-8">
-                {articles.map((item) => (
-                    <ArticleCard key={item.slug} article={item} basePath={`/${lang}/${lang === 'es' ? 'articulos' : 'posts'}`} />
+                {articles.map((item, i) => (
+                    <Reveal key={item.slug} delay={i * 0.1}>
+                        <ArticleCard article={item} basePath={`/${lang}/${lang === 'es' ? 'articulos' : 'posts'}`} />
+                    </Reveal>
                 ))}
             </div>
 

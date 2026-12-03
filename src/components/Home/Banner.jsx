@@ -76,7 +76,12 @@ export const Banner = () => {
     return (
         <section className="relative mx-auto container px-4 pt-24 pb-10 min-h-[100dvh] flex flex-col justify-center lg:min-h-0 lg:h-screen overflow-hidden lg:pt-0 lg:pb-0 lg:max-w-5xl" id="inicio">
             {profile?.is_particles_visible !== false && <ParticlesBackground />}
-            <div className="text-center lg:text-left lg:flex lg:flex-row-reverse lg:justify-between lg:items-center md:gap-x-12 z-10 relative">
+            <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, ease: "easeOut" }}
+                className="text-center lg:text-left lg:flex lg:flex-row-reverse lg:justify-between lg:items-center md:gap-x-12 z-10 relative"
+            >
                 <div className="Hero-image mx-auto lg:mx-0 flex justify-center mb-6 lg:mb-0 w-32 md:w-48 lg:w-[320px] shrink-0 relative group">
                     {/* Glassmorphism Background Blob */}
                     <motion.div 
@@ -126,7 +131,7 @@ export const Banner = () => {
                         . {language === 'es' ? (profile?.availability_es || t('dispuesto')) : (profile?.availability_en || t('dispuesto'))}
                     </h2>
                 </header>
-            </div>
+            </motion.div>
             <ul className="mt-8 lg:mt-10 flex flex-wrap gap-4 justify-center lg:justify-start relative z-10">
                 {(profile?.hero_buttons_order || ["cv", "linkedin", "github", "email", "facebook", "tiktok", "instagram", "button1", "button2"]).map((btnId) => {
                     switch (btnId) {
