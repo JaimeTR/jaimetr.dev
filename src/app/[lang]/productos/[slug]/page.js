@@ -41,8 +41,14 @@ export default async function ProductPage({ params }) {
             <header className="mt-6 grid items-center gap-8 rounded-3xl border border-primary-500/25 bg-dark-900 bg-[radial-gradient(ellipse_90%_90%_at_90%_0%,rgba(0,168,232,0.35),transparent)] p-6 text-dark-200 sm:p-10 lg:grid-cols-2">
                 <div>
                     <div className="flex flex-wrap items-center gap-4">
-                        {p.logo && <Image src={p.logo} alt="" width={56} height={56} className="h-14 w-14 rounded-xl object-contain" />}
-                        <h1 className="text-4xl font-black text-white">{p.nombre}</h1>
+                        {p.logoNombreOscuro ? (
+                            <h1><Image src={p.logoNombreOscuro} alt={p.nombre} width={400} height={150} priority className="h-16 w-auto max-w-full object-contain object-left" /></h1>
+                        ) : (
+                            <>
+                                {p.logo && <Image src={p.logo} alt="" width={56} height={56} className="h-14 w-14 rounded-xl object-contain" />}
+                                <h1 className="text-4xl font-black text-white">{p.nombre}</h1>
+                            </>
+                        )}
                         <EstadoProducto estado={p.estado} lang={lang} />
                     </div>
                     <p className="mt-4 text-xl font-semibold text-white">{p.eslogan}</p>

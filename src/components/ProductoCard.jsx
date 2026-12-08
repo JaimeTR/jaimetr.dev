@@ -18,7 +18,14 @@ export const ProductoCard = ({ producto: p, lang }) => (
         )}
         <div className="flex flex-1 flex-col gap-2 p-5">
             <div className="flex items-center justify-between gap-3">
-                <h3 className="text-xl font-bold text-dark-900 dark:text-dark-50">{p.nombre}</h3>
+                <h3 className="text-xl font-bold text-dark-900 dark:text-dark-50">
+                    {p.logoNombre && p.logoNombreOscuro ? (
+                        <>
+                            <Image src={p.logoNombre} alt={p.nombre} width={320} height={120} className="h-12 w-auto object-contain object-left dark:hidden" />
+                            <Image src={p.logoNombreOscuro} alt={p.nombre} width={320} height={120} className="hidden h-12 w-auto object-contain object-left dark:block" />
+                        </>
+                    ) : p.nombre}
+                </h3>
                 <EstadoProducto estado={p.estado} lang={lang} />
             </div>
             <p className="text-dark-600 dark:text-dark-300">{p.eslogan}</p>
