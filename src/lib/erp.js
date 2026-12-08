@@ -49,3 +49,4 @@ export async function proyectosDelErp() {
     return proyectos.map((p, i) => ({ id: p.id ?? i + 1, slug: p.slug, title: p.titulo, titleEn: p.tituloEn, description: p.descripcion, descriptionEn: p.descripcionEn, image_url: p.portada || p.imagen || '', category: ETIQUETA[p.categoria] ?? 'Otros', rubro: p.rubro ?? undefined, technologies: p.tecnologias ?? [], link_url: p.enlace ?? '', github_url: p.github ?? '', is_featured: p.destacado, is_visible: true, sort_order: p.orden }))
   } catch { return null }
 }
+export async function productosDelErp() { return (await erpGet('productos'))?.productos || [] }

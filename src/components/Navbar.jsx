@@ -51,12 +51,16 @@ export const Navbar = () => {
             : 'px-4 sm:px-6 py-4 sm:py-6 bg-transparent border-transparent'
     }`
 
-    const headerLinks = profile?.header_links || [
+    const enlacesBase = profile?.header_links || [
         { id: "link1", label_es: "Proyectos", label_en: "Projects", url_es: `/${language}/${t('rutaProyectos')}`, url_en: `/${language}/${t('rutaProyectos')}`, visible: true },
         { id: "link2", label_es: "Experiencia", label_en: "Experience", url_es: `/${language}/#experience`, url_en: `/${language}/#experience`, visible: true },
         { id: "link3", label_es: "Blog", label_en: "Blog", url_es: `/${language}/${t('rutaArticulos')}`, url_en: `/${language}/${t('rutaArticulos')}`, visible: true },
         { id: "link4", label_es: "Servicios", label_en: "Services", url_es: "https://www.devmarkpe.com/", url_en: "https://www.devmarkpe.com/", visible: true }
     ]
+
+    // El ERP manda la lista de enlaces; Productos se anade si aun no viene en ella.
+    const productos = { id: 'link-productos', label_es: 'PRODUCTOS', label_en: 'PRODUCTS', url_es: '/{lang}/productos', url_en: '/{lang}/productos' }
+    const headerLinks = enlacesBase.some(l => l.url_es?.includes('/productos')) ? enlacesBase : [...enlacesBase.slice(0, 2), productos, ...enlacesBase.slice(2)]
 
     const getLinkUrl = (link) => {
         const url = language === 'es' ? link.url_es : link.url_en;

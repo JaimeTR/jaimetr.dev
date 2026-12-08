@@ -15,6 +15,11 @@
     "is_hidden": false
   },
   {
+    "id": "products",
+    "label": "Productos",
+    "is_hidden": false
+  },
+  {
     "id": "aboutme",
     "label": "Sobre Mí",
     "is_hidden": false

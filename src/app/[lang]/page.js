@@ -2,6 +2,7 @@ import { About } from '@/components/Home/About'
 import { Articles } from '@/components/Home/Articles'
 import { Banner } from '@/components/Home/Banner'
 import { Experience } from '@/components/Home/Experience'
+import { Products } from '@/components/Home/Products'
 import { Projects } from '@/components/Home/Projects'
 import { Stack } from '@/components/Home/Stack'
 import { promises as fsp } from 'fs'
@@ -12,6 +13,7 @@ const componentMap = {
     'aboutme': About,
     'experience': Experience,
     'project': Projects,
+    'products': Products,
     'manage-blog': Articles,
     'skills': Stack
 }
@@ -20,6 +22,7 @@ const fallbackSections = [
     { id: 'profile', is_hidden: false },
     { id: 'experience', is_hidden: false },
     { id: 'project', is_hidden: false },
+    { id: 'products', is_hidden: false },
     { id: 'aboutme', is_hidden: false },
     { id: 'manage-blog', is_hidden: false },
     { id: 'skills', is_hidden: false }

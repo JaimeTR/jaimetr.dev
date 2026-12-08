@@ -1,0 +1,73 @@
+import Image from 'next/image'
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import { EstadoProducto } from '@/components/ProductoCard'
+import { productosDelErp } from '@/lib/erp'
+
+export const revalidate = 600
+
+const buscar = async slug => (await productosDelErp()).find(p => p.slug === slug)
+
+export async function generateStaticParams() {
+    return (await productosDelErp()).flatMap(p => ['es', 'en'].map(lang => ({ lang, slug: p.slug })))
+}
+
+export async function generateMetadata({ params }) {
+    const { lang, slug } = await params
+    const p = await buscar(slug)
+    if (!p) return {}
+    const url = `https://jaimetr.dev/${lang}/productos/${p.slug}`
+    return {
+        title: `${p.nombre}: ${p.eslogan} | Jaime Tarazona`,
+        description: p.resumen,
+        alternates: { canonical: url },
+        openGraph: { url, title: p.nombre, description: p.resumen, images: [p.portada || '/images/og.webp'] },
+    }
+}
+
+export default async function ProductPage({ params }) {
+    const { lang, slug } = await params
+    const p = await buscar(slug)
+    if (!p) notFound()
+    const en = lang === 'en'
+    const enlaces = [
+        [p.enlaceLanding, en ? 'Visit website' : 'Ver sitio'],
+        [p.enlaceDemo, en ? 'Try the demo' : 'Probar demo'],
+        [p.enlaceApp, en ? 'Open app' : 'Abrir app'],
+    ].filter(([url]) => url)
+    return (
+        <main className="container mx-auto max-w-5xl px-4 py-28 text-dark-700 dark:text-dark-200">
+            <Link href={`/${lang}/productos`} className="text-primary-600 dark:text-primary-400">← {en ? 'All products' : 'Todos los productos'}</Link>
+            <div className="mt-6 flex flex-wrap items-center gap-4">
+                {p.logo && <Image src={p.logo} alt="" width={56} height={56} className="h-14 w-14 object-contain" />}
+                <h1 className="text-4xl font-black text-dark-900 dark:text-dark-50">{p.nombre}</h1>
+                <EstadoProducto estado={p.estado} lang={lang} />
+            </div>
+            <p className="mt-3 text-xl font-semibold">{p.eslogan}</p>
+            <p className="mt-3 text-lg leading-8">{p.resumen}</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+                {enlaces.map(([url, texto]) => <a key={texto} href={url} target="_blank" rel="noreferrer" className="rounded-lg bg-primary-700 px-5 py-3 font-semibold text-white hover:bg-primary-800">{texto}</a>)}
+            </div>
+            {p.portada && <div className="relative mt-10 aspect-[16/10] overflow-hidden rounded-2xl"><Image src={p.portada} alt={p.nombre} fill priority sizes="(max-width: 1024px) 100vw, 992px" className="object-cover" /></div>}
+            {/* HTML sanitizado por el ERP, igual que los articulos */}
+            <div id="article-body" className="mt-12 space-y-4 text-lg leading-8 [&_ul]:list-disc [&_ul]:pl-6 [&_h2]:text-2xl [&_h2]:font-bold [&_h3]:text-xl [&_h3]:font-bold" dangerouslySetInnerHTML={{ __html: p.descripcion || '' }} />
+            {p.publico && <p className="mt-8 border-l-4 border-primary-500 pl-4"><strong>{en ? 'Who it is for: ' : 'Para quién es: '}</strong>{p.publico}</p>}
+            {p.funciones?.length > 0 && (
+                <section className="mt-12">
+                    <h2 className="text-2xl font-bold text-dark-900 dark:text-dark-50">{en ? 'Features' : 'Funciones'}</h2>
+                    <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+                        {p.funciones.map(f => <li key={f.titulo} className="rounded-2xl border border-dark-200 p-5 dark:border-dark-800"><h3 className="font-bold text-dark-900 dark:text-dark-50">{f.titulo}</h3><p className="mt-1">{f.texto}</p></li>)}
+                    </ul>
+                </section>
+            )}
+            {p.capturas?.length > 0 && (
+                <section className="mt-12">
+                    <h2 className="text-2xl font-bold text-dark-900 dark:text-dark-50">{en ? 'Screenshots' : 'Capturas'}</h2>
+                    <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+                        {p.capturas.map((c, i) => <li key={c} className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-dark-100 dark:bg-dark-900"><a href={c} target="_blank" rel="noreferrer"><Image src={c} alt={`${p.nombre} ${i + 1}`} fill sizes="(max-width: 640px) 100vw, 480px" className="object-contain" /></a></li>)}
+                    </ul>
+                </section>
+            )}
+        </main>
+    )
+}
