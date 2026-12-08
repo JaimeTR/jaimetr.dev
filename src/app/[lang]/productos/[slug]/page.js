@@ -38,17 +38,21 @@ export default async function ProductPage({ params }) {
     return (
         <main className="container mx-auto max-w-5xl px-4 py-28 text-dark-700 dark:text-dark-200">
             <Link href={`/${lang}/productos`} className="text-primary-600 dark:text-primary-400">← {en ? 'All products' : 'Todos los productos'}</Link>
-            <div className="mt-6 flex flex-wrap items-center gap-4">
-                {p.logo && <Image src={p.logo} alt="" width={56} height={56} className="h-14 w-14 object-contain" />}
-                <h1 className="text-4xl font-black text-dark-900 dark:text-dark-50">{p.nombre}</h1>
-                <EstadoProducto estado={p.estado} lang={lang} />
-            </div>
-            <p className="mt-3 text-xl font-semibold">{p.eslogan}</p>
-            <p className="mt-3 text-lg leading-8">{p.resumen}</p>
-            <div className="mt-6 flex flex-wrap gap-3">
-                {enlaces.map(([url, texto]) => <a key={texto} href={url} target="_blank" rel="noreferrer" className="rounded-lg bg-primary-700 px-5 py-3 font-semibold text-white hover:bg-primary-800">{texto}</a>)}
-            </div>
-            {p.portada && <div className="relative mt-10 aspect-[16/10] overflow-hidden rounded-2xl"><Image src={p.portada} alt={p.nombre} fill priority sizes="(max-width: 1024px) 100vw, 992px" className="object-cover" /></div>}
+            <header className="mt-6 grid items-center gap-8 rounded-3xl border border-primary-500/25 bg-dark-900 bg-[radial-gradient(ellipse_90%_90%_at_90%_0%,rgba(0,168,232,0.35),transparent)] p-6 text-dark-200 sm:p-10 lg:grid-cols-2">
+                <div>
+                    <div className="flex flex-wrap items-center gap-4">
+                        {p.logo && <Image src={p.logo} alt="" width={56} height={56} className="h-14 w-14 rounded-xl object-contain" />}
+                        <h1 className="text-4xl font-black text-white">{p.nombre}</h1>
+                        <EstadoProducto estado={p.estado} lang={lang} />
+                    </div>
+                    <p className="mt-4 text-xl font-semibold text-white">{p.eslogan}</p>
+                    <p className="mt-3 leading-7">{p.resumen}</p>
+                    <div className="mt-6 flex flex-wrap gap-3">
+                        {enlaces.map(([url, texto]) => <a key={texto} href={url} target="_blank" rel="noreferrer" className="rounded-lg bg-primary-700 px-5 py-3 font-semibold text-white hover:bg-primary-800">{texto}</a>)}
+                    </div>
+                </div>
+                {p.portada && <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/15 shadow-2xl shadow-black/60"><Image src={p.portada} alt={p.nombre} fill priority sizes="(max-width: 1024px) 100vw, 480px" className="object-cover" /></div>}
+            </header>
             {/* HTML sanitizado por el ERP, igual que los articulos */}
             <div id="article-body" className="mt-12 space-y-4 text-lg leading-8 [&_ul]:list-disc [&_ul]:pl-6 [&_h2]:text-2xl [&_h2]:font-bold [&_h3]:text-xl [&_h3]:font-bold" dangerouslySetInnerHTML={{ __html: p.descripcion || '' }} />
             {p.publico && <p className="mt-8 border-l-4 border-primary-500 pl-4"><strong>{en ? 'Who it is for: ' : 'Para quién es: '}</strong>{p.publico}</p>}
