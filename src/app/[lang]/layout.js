@@ -66,10 +66,6 @@ export async function generateMetadata({ params }) {
         formatDetection: {
             telephone: false,
         },
-        icons: {
-            icon: '/images/jaimetrdev.webp',
-            apple: '/images/jaimetrdev.webp',
-        },
     }
 }
 
