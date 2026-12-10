@@ -28,7 +28,7 @@ export const ProductoCard = ({ producto: p, lang }) => (
                 </h3>
                 <EstadoProducto estado={p.estado} lang={lang} />
             </div>
-            <p className="text-dark-600 dark:text-dark-300">{p.eslogan}</p>
+            <p className="text-dark-600 dark:text-dark-300">{(lang === 'en' && p.esloganEn) || p.eslogan}</p>
         </div>
     </Link>
 )

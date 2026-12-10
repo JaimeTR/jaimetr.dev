@@ -6,7 +6,12 @@ import { productosDelErp } from '@/lib/erp'
 
 export const revalidate = 600
 
-const buscar = async slug => (await productosDelErp()).find(p => p.slug === slug)
+// En ingles, el ERP guarda eslogan y descripcion completa (resumen, publico y funciones incluidos) en esloganEn y descripcionEn.
+const buscar = async (slug, lang) => {
+    const p = (await productosDelErp()).find(p => p.slug === slug)
+    if (!p || lang !== 'en' || !p.descripcionEn) return p
+    return { ...p, eslogan: p.esloganEn || p.eslogan, resumen: p.esloganEn || p.resumen, descripcion: p.descripcionEn, publico: null, funciones: [], enIngles: true }
+}
 
 export async function generateStaticParams() {
     return (await productosDelErp()).flatMap(p => ['es', 'en'].map(lang => ({ lang, slug: p.slug })))
@@ -14,7 +19,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
     const { lang, slug } = await params
-    const p = await buscar(slug)
+    const p = await buscar(slug, lang)
     if (!p) return {}
     const url = `https://jaimetr.dev/${lang}/productos/${p.slug}`
     return {
@@ -27,7 +32,7 @@ export async function generateMetadata({ params }) {
 
 export default async function ProductPage({ params }) {
     const { lang, slug } = await params
-    const p = await buscar(slug)
+    const p = await buscar(slug, lang)
     if (!p) notFound()
     const en = lang === 'en'
     const enlaces = [
@@ -79,7 +84,7 @@ export default async function ProductPage({ params }) {
                         <EstadoProducto estado={p.estado} lang={lang} />
                     </div>
                     <p className="mt-4 text-xl font-semibold text-white">{p.eslogan}</p>
-                    <p className="mt-3 leading-7">{p.resumen}</p>
+                    {!p.enIngles && <p className="mt-3 leading-7">{p.resumen}</p>}
                     <div className="mt-6 flex flex-wrap gap-3">
                         {enlaces.map(([url, texto]) => <a key={texto} href={url} target="_blank" rel="noreferrer" className="rounded-lg bg-primary-700 px-5 py-3 font-semibold text-white hover:bg-primary-800">{texto}</a>)}
                     </div>
