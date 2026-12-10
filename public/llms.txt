@@ -15,6 +15,15 @@ Datos citables:
 - [Projects](https://jaimetr.dev/en/projects): the same portfolio in English.
 - [Artículos](https://jaimetr.dev/es/articulos): guías técnicas sobre React, Next.js, JavaScript, APIs, bases de datos, SEO técnico e IA.
 - [Articles](https://jaimetr.dev/en/posts): technical articles in English.
+- [Productos digitales](https://jaimetr.dev/es/productos): software y apps propios hechos con DEVMARK, con funciones, estado y capturas.
+  - [Dentalsoft](https://jaimetr.dev/es/productos/dentalsoft): software para clínicas dentales del Perú (beta).
+  - [Lexia](https://jaimetr.dev/es/productos/lexia): plataforma jurídica con IA supervisada (beta).
+  - [Cuadralo](https://jaimetr.dev/es/productos/cuadralo): confirmación de pagos y cuadre de caja para negocios (disponible).
+  - [Devi Factura](https://jaimetr.dev/es/productos/devi-factura): facturación electrónica SUNAT propia (próximamente).
+  - [NoteAI](https://jaimetr.dev/es/productos/noteai): grabadora con IA que transcribe y resume (beta).
+  - [Envialo](https://jaimetr.dev/es/productos/envialo): comparte archivos en tu red local, sin nube (beta).
+  - [Devi](https://jaimetr.dev/es/productos/devi): la mascota con IA de DEVMARK (disponible).
+  - [DEVMARK AI](https://jaimetr.dev/es/productos/devmark-ai): plataforma privada de IA con API propia (disponible).
 
 ## Para rastreadores
 - Sitemap: https://jaimetr.dev/sitemap.xml

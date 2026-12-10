@@ -20,7 +20,7 @@ export async function generateMetadata({ params }) {
     return {
         title: `${p.nombre}: ${p.eslogan} | Jaime Tarazona`,
         description: p.resumen,
-        alternates: { canonical: url },
+        alternates: { canonical: url, languages: { es: `https://jaimetr.dev/es/productos/${p.slug}`, en: `https://jaimetr.dev/en/productos/${p.slug}` } },
         openGraph: { url, title: p.nombre, description: p.resumen, images: [p.portada || '/images/og.webp'] },
     }
 }
@@ -35,8 +35,35 @@ export default async function ProductPage({ params }) {
         [p.enlaceDemo, en ? 'Try the demo' : 'Probar demo'],
         [p.enlaceApp, en ? 'Open app' : 'Abrir app'],
     ].filter(([url]) => url)
+    const url = `https://jaimetr.dev/${lang}/productos/${p.slug}`
+    const datos = {
+        '@context': 'https://schema.org',
+        '@graph': [
+            {
+                '@type': 'SoftwareApplication',
+                '@id': `${url}#producto`,
+                name: p.nombre,
+                description: p.resumen,
+                url,
+                applicationCategory: 'BusinessApplication',
+                ...(p.logo ? { image: p.logo } : {}),
+                ...(p.capturas?.length ? { screenshot: p.capturas } : {}),
+                author: { '@type': 'Person', name: 'Jaime Tarazona Rodriguez', url: 'https://jaimetr.dev' },
+                publisher: { '@type': 'Organization', name: 'DEVMARK', url: 'https://devmarkpe.com' },
+            },
+            {
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                    { '@type': 'ListItem', position: 1, name: en ? 'Home' : 'Inicio', item: `https://jaimetr.dev/${lang}` },
+                    { '@type': 'ListItem', position: 2, name: en ? 'Digital products' : 'Productos digitales', item: `https://jaimetr.dev/${lang}/productos` },
+                    { '@type': 'ListItem', position: 3, name: p.nombre, item: url },
+                ],
+            },
+        ],
+    }
     return (
         <main className="container mx-auto max-w-5xl px-4 py-28 text-dark-700 dark:text-dark-200">
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(datos).replace(/</g, '\\u003c') }} />
             <Link href={`/${lang}/productos`} className="text-primary-600 dark:text-primary-400">← {en ? 'All products' : 'Todos los productos'}</Link>
             <header className="mt-6 grid items-center gap-8 rounded-3xl border border-primary-500/25 bg-dark-900 bg-[radial-gradient(ellipse_90%_90%_at_90%_0%,rgba(0,168,232,0.35),transparent)] p-6 text-dark-200 sm:p-10 lg:grid-cols-2">
                 <div>

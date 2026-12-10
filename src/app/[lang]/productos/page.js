@@ -11,7 +11,7 @@ export async function generateMetadata({ params }) {
     const { lang } = await params
     const title = lang === 'en' ? 'Digital products' : 'Productos digitales'
     const description = lang === 'en' ? 'Software, apps and AI tools by Jaime Tarazona and DEVMARK.' : 'Software, apps y herramientas con IA de Jaime Tarazona y DEVMARK.'
-    return { title: `${title} | Jaime Tarazona Rodriguez`, description, alternates: { canonical: `https://jaimetr.dev/${lang}/productos` } }
+    return { title: `${title} | Jaime Tarazona Rodriguez`, description, alternates: { canonical: `https://jaimetr.dev/${lang}/productos`, languages: { es: 'https://jaimetr.dev/es/productos', en: 'https://jaimetr.dev/en/productos' } } }
 }
 
 export default async function ProductsPage({ params }) {
@@ -19,8 +19,15 @@ export default async function ProductsPage({ params }) {
     const productos = await productosDelErp()
     const en = lang === 'en'
     const portadas = productos.filter(p => p.portada).slice(0, 3)
+    const lista = {
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        name: en ? 'Digital products' : 'Productos digitales',
+        itemListElement: productos.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.nombre, url: `https://jaimetr.dev/${lang}/productos/${p.slug}` })),
+    }
     return (
         <main className="container mx-auto max-w-6xl px-4 py-28">
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(lista).replace(/</g, '\\u003c') }} />
             <header className="relative mb-12 grid items-center gap-10 overflow-hidden rounded-3xl border border-primary-500/25 bg-dark-900 bg-[radial-gradient(ellipse_90%_90%_at_90%_0%,rgba(0,168,232,0.35),transparent)] p-6 sm:p-10 lg:grid-cols-[1fr_1.1fr]">
                 <div>
                     <h1 className="text-4xl font-black leading-tight text-white lg:text-5xl">
