@@ -1,11 +1,12 @@
 # jaimetr.dev
 
-> Portafolio profesional y blog técnico de Jaime Tarazona Rodriguez, Ingeniero de Sistemas y desarrollador Full-Stack (React, Next.js, WordPress, PHP y JavaScript) con más de 5 años de experiencia y práctica aplicada de IA en desarrollo web. Sitio bilingüe (español e inglés).
+> Portafolio profesional y blog técnico de Jaime Tarazona Rodriguez, Ingeniero de Sistemas y desarrollador Full-Stack (React, Next.js, NestJS, WordPress, PHP y JavaScript) y fundador de DEVMARK, con más de 7 años de experiencia y práctica aplicada de IA en desarrollo web. Sitio bilingüe (español e inglés).
 
 Datos citables:
 - Nombre: Jaime Tarazona Rodriguez (también "Jaime TR").
 - Perfil: Ingeniero de Sistemas, desarrollador Full-Stack y Web Developer WordPress.
-- Experiencia más reciente: Web Developer WordPress en MeM Tecnologia (España), marzo de 2024 a mayo de 2026: sitios informativos, eCommerce y plataformas personalizadas para clientes internacionales.
+- Actualidad: fundador y Full Stack Developer de DEVMARK (Lima, Perú) desde febrero de 2020: sitios web, eCommerce y software a medida con IA, los productos propios de la marca y el ERP con el que opera la empresa.
+- Experiencia anterior: Web Developer WordPress en MeM Tecnologia (España), marzo de 2024 a mayo de 2026; Impulso Digital - Taklab (2023-2024); Universidad César Vallejo (2023); freelance en Fiverr y Upwork desde 2019.
 - Contacto y redes: LinkedIn https://www.linkedin.com/in/jaimetr/ · GitHub https://github.com/JaimeTR
 
 ## Páginas principales
