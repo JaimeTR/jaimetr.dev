@@ -15,7 +15,7 @@ export async function generateMetadata({ params }) {
     return {
         metadataBase: new URL('https://jaimetr.dev'),
         title: lang === 'es' ? 'Jaime Tarazona Rodriguez | Full-Stack Developer & Ingeniero de Sistemas' : 'Jaime Tarazona Rodriguez | Full-Stack Developer & Systems Engineer',
-        description: lang === 'es' ? 'Portafolio profesional de Jaime Tarazona. Desarrollo Full-Stack con React, Next.js, WordPress e IA. +5 años de experiencia creando soluciones web.' : 'Professional portfolio of Jaime Tarazona. Full-Stack development with React, Next.js, WordPress & AI. 5+ years building web solutions.',
+        description: lang === 'es' ? 'Portafolio profesional de Jaime Tarazona. Desarrollo Full-Stack con React, Next.js, WordPress e IA. +7 años de experiencia creando soluciones web.' : 'Professional portfolio of Jaime Tarazona. Full-Stack development with React, Next.js, WordPress & AI. 7+ years building web solutions.',
         keywords: ['Jaime Tarazona', 'Desarrollador Full-Stack', 'Ingeniero de Sistemas', 'Web Developer', 'React', 'Next.js', 'JavaScript', 'WordPress', 'Inteligencia Artificial', 'Portafolio'],
         authors: [{ name: 'Jaime Tarazona', url: 'https://jaimetr.dev' }],
         creator: 'Jaime Tarazona',
@@ -40,7 +40,7 @@ export async function generateMetadata({ params }) {
         },
         openGraph: {
             title: lang === 'es' ? 'Jaime Tarazona Rodriguez | Full-Stack Developer & Ingeniero de Sistemas' : 'Jaime Tarazona Rodriguez | Full-Stack Developer & Systems Engineer',
-            description: lang === 'es' ? 'Portafolio profesional. Desarrollo web Full-Stack con React, Next.js, WordPress e Inteligencia Artificial. +5 años de experiencia.' : 'Professional portfolio. Full-Stack web development with React, Next.js, WordPress & AI. 5+ years of experience.',
+            description: lang === 'es' ? 'Portafolio profesional. Desarrollo web Full-Stack con React, Next.js, WordPress e Inteligencia Artificial. +7 años de experiencia.' : 'Professional portfolio. Full-Stack web development with React, Next.js, WordPress & AI. 7+ years of experience.',
             images: [{ url: '/images/og.webp', width: 1200, height: 630, alt: 'Jaime Tarazona - Full-Stack Developer' }],
             siteName: 'jaimetr.dev',
             type: 'website',
@@ -50,7 +50,7 @@ export async function generateMetadata({ params }) {
         twitter: {
             card: 'summary_large_image',
             title: 'Jaime Tarazona | Full-Stack Developer',
-            description: 'React, Next.js, WordPress & AI. +5 años de experiencia.',
+            description: lang === 'es' ? 'React, Next.js, WordPress e IA. +7 años de experiencia.' : 'React, Next.js, WordPress & AI. 7+ years of experience.',
             images: [{ url: '/images/og.webp', width: 1200, height: 630, alt: 'Jaime Tarazona - Full-Stack Developer' }],
             creator: '@jaimetrdev',
         },
